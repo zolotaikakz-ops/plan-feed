@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Дневник силовых тренировок</title>
+  <style>
+    :root{--navy:#102a43;--teal:#256d85;--teal2:#dceff0;--ink:#183044;--muted:#647b8e;--paper:#fff;--bg:#f3f6f8;--line:#d9e2ec;--green:#167d67;--red:#b84040;--shadow:0 12px 30px rgba(16,42,67,.07);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);line-height:1.45}button,input,select{font:inherit}button{cursor:pointer}.topbar{background:var(--navy);color:white;padding:22px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}.brand small{color:#a9c3d4;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.brand h1{font-size:clamp(20px,3vw,28px);margin:4px 0 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.button{border:1px solid var(--line);background:white;color:var(--navy);padding:9px 13px;border-radius:9px;font-weight:650}.button:hover{filter:brightness(.96)}.button.primary{background:var(--teal);color:white;border-color:var(--teal)}.button.ghost{background:transparent;border-color:#527087;color:white}.button.danger{color:var(--red)}main{max-width:1220px;padding:24px 20px 60px;margin:auto}.profile-strip{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-bottom:18px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);min-width:145px}.metric small{color:var(--muted);display:block;font-size:12px}.metric strong{font-size:20px;color:var(--navy)}.metric.goal{flex:1;min-width:250px}.progress-track{height:7px;background:#e6edf1;border-radius:9px;margin-top:9px;overflow:hidden}.progress-fill{height:100%;background:var(--green);width:0;transition:width .2s}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:auto}.tab{border:0;background:none;color:var(--muted);padding:12px 15px;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent}.tab.active{color:var(--teal);border-color:var(--teal)}.panel{display:none}.panel.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}.card h2{font-size:19px;margin:0 0 5px;color:var(--navy)}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label,.label{font-size:12px;font-weight:700;color:var(--muted)}input,select{border:1px solid #cad7e1;border-radius:8px;padding:9px 10px;background:white;color:var(--ink);min-width:0}input:focus,select:focus{outline:3px solid #b9e3e3;border-color:var(--teal)}input[type=number]{width:100%}.note{border-left:3px solid var(--teal);background:#f0f7f8;padding:12px 14px;border-radius:0 8px 8px 0;color:#355267;font-size:13px;margin-top:15px}.source{font-size:12px;color:var(--muted);margin-top:10px}.source a{color:var(--teal)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:#eaf3f5;color:#244b60;font-size:12px;position:sticky;top:0}tr:last-child td{border-bottom:0}td input{padding:7px 8px}.plan-table input.exercise{min-width:175px}.plan-table input.short{min-width:86px;width:100%}.plan-table input.mid{min-width:110px;width:100%}.plan-table td:nth-child(1){min-width:115px}.log-table{min-width:1000px}.log-table td:first-child{min-width:190px}.set-input{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:125px}.set-input input{width:100%;min-width:55px}.select-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.select-row .field{min-width:150px}.sum{font-weight:750;color:var(--teal);white-space:nowrap}.icon-button{border:0;background:transparent;color:var(--red);font-size:18px;border-radius:6px;padding:4px 8px}.icon-button:hover{background:#fff1f1}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.status{font-size:12px;color:var(--green);min-height:18px}.weight-table{min-width:600px}.weight-table input{width:130px}.badge{display:inline-block;background:var(--teal2);color:var(--teal);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700}.chart-box{min-height:210px}.chart-box svg{display:block;width:100%;height:210px}.chart-legend{display:flex;gap:18px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:5px}.dot.actual{background:#e08b40}.foot{color:var(--muted);font-size:12px;margin-top:14px}.small{font-size:12px;color:var(--muted)}.empty{text-align:center;padding:26px;color:var(--muted)}
+    @media(max-width:760px){.topbar{padding:17px 16px;align-items:flex-start;flex-direction:column}.toolbar{width:100%}.toolbar .button{flex:1}.grid{grid-template-columns:repeat(2,minmax(120px,1fr))}main{padding:16px 12px 40px}.card{padding:15px}.metric{flex:1}.tabs{margin-left:-12px;margin-right:-12px;padding:0 12px}.weight-table input{width:100px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><small>Персональный трекер · 26 недель</small><h1>Дневник силовых тренировок</h1></div>
+    <div class="toolbar">
+      <button class="button ghost" id="exportJson">Скачать резервную копию</button>
+      <button class="button ghost" id="importJson">Загрузить данные</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="profile-strip" aria-label="Сводка">
+      <div class="metric"><small>Стартовый вес</small><strong id="startMetric">Укажите вес</strong></div>
+      <div class="metric"><small>Целевой вес</small><strong id="targetMetric">Укажите цель</strong></div>
+      <div class="metric"><small>Осталось по плану</small><strong id="weeksMetric">26 недель</strong></div>
+      <div class="metric goal"><small id="progressLabel">Прогресс к цели</small><strong id="progressText">—</strong><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div></div>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы дневника">
+      <button class="tab active" data-tab="settings">Профиль и цель</button>
+      <button class="tab" data-tab="plan">План тренировок</button>
+      <button class="tab" data-tab="log">Журнал подходов</button>
+      <button class="tab" data-tab="weight">Контроль веса</button>
+      <button class="tab" data-tab="nutrition">Питание</button>
+    </nav>
+
+    <section class="panel active" id="panel-settings">
+      <div class="card">
+        <h2>Ваши данные и цель</h2><p class="sub">Изменения сохраняются в этом браузере автоматически.</p>
+        <div class="grid">
+          <div class="field"><label for="startWeight">Стартовый вес, кг</label><input type="number" id="startWeight" min="1" step="0.1"></div>
+          <div class="field"><label for="targetWeight">Целевой вес, кг</label><input type="number" id="targetWeight" min="1" step="0.1"></div>
+          <div class="field"><label for="height">Рост, см</label><input type="number" id="height" min="1" step="1"></div>
+          <div class="field"><label for="age">Возраст, лет</label><input type="number" id="age" min="1" step="1"></div>
+          <div class="field"><label for="duration">Срок, недель</label><input type="number" id="duration" min="1" max="104" step="1"></div>
+          <div class="field"><label>Плановый темп</label><input id="rate" readonly aria-label="Плановый темп набора в неделю"></div>
+          <div class="field" style="grid-column:span 2"><label for="goalNote">Цель / заметки</label><input id="goalNote" type="text"></div>
+        </div>
+        <div class="note"><b>Ориентир:</b> темп веса рассчитывается из указанного стартового и целевого веса. Целевой вес — масса тела, он не гарантирует набор определённого количества мышечной массы. Для силовых тренировок можно использовать белковый ориентир 1,4–2,0 г/кг массы тела в день; при ограничениях по здоровью обсудите рацион со специалистом.</div>
+        <p class="source">Источники: <a href="https://pubmed.ncbi.nlm.nih.gov/41843416/" target="_blank" rel="noopener">ACSM, силовые тренировки (2026)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/" target="_blank" rel="noopener">ISSN, белок и физические нагрузки</a>.</p>
+        <div class="status" id="saveStatus" aria-live="polite"></div>
+      </div>
+      <div class="card"><div class="section-head"><div><h2>Как работать с программой</h2><p class="sub">Трёхдневный сплит с фокусом на мышечный рост и постепенную прогрессию.</p></div><span class="badge">3 дня в неделю</span></div>
+        <ul><li>По возможности распределяйте тренировки через день, например понедельник, среда, пятница.</li><li>Подбирайте вес с запасом примерно 1–3 повтора (RIR 1–3); в большинстве подходов не нужно доходить до отказа.</li><li>Когда выполняете верхнюю границу повторов во всех рабочих подходах с хорошей техникой, немного увеличьте вес.</li><li>Заполняйте недельный средний вес утром после взвешивания в одинаковых условиях.</li><li>При резкой боли прекратите упражнение; при травмах или ограничениях обсудите программу со специалистом.</li></ul>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-plan">
+      <div class="card">
+        <div class="section-head"><div><h2>План тренировок</h2><p class="sub">Поля плана можно менять, добавлять упражнения и удалять их.</p></div><button class="button primary" id="addExercise">＋ Добавить упражнение</button></div>
+        <div id="planContent"></div>
+        <div class="foot">Разминка: 5–10 минут лёгкого движения и несколько постепенно утяжеляющихся разминочных подходов. Указанные рабочие веса — стартовые ориентиры, впишите свои.</div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-log">
+      <div class="card">
+        <div class="section-head"><div><h2>Журнал подходов</h2><p class="sub">Записывайте фактические веса и повторения. Объём считается автоматически.</p></div></div>
+        <div class="select-row" style="margin-bottom:16px">
+          <div class="field"><label for="weekSelect">Неделя</label><select id="weekSelect"></select></div>
+          <div class="field"><label for="workoutSelect">Тренировка</label><select id="workoutSelect"></select></div>
+          <div class="field"><label for="sessionDate">Дата тренировки</label><input id="sessionDate" type="date"></div>
+          <span class="badge" id="logSummary"></span>
+        </div>
+        <div id="logContent"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-weight">
+      <div class="card">
+        <div class="section-head"><div><h2>Контроль веса</h2><p class="sub">Вносите средний вес за неделю. Целевая линия строится от старта к цели.</p></div><span class="badge" id="weightRate"></span></div>
+        <div class="chart-box" id="weightChart" aria-label="График веса"></div>
+        <div class="chart-legend"><span><i class="dot"></i>Цель по неделям</span><span><i class="dot actual"></i>Ваш вес</span></div>
+        <div class="table-wrap" style="margin-top:16px"><table class="weight-table"><thead><tr><th>Неделя</th><th>Дата</th><th>Средний вес, кг</th><th>Цель, кг</th><th>Разница, кг</th></tr></thead><tbody id="weightRows"></tbody></table></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-nutrition">
+      <div class="card">
+        <div class="section-head"><div><h2>Питание и БЖУ</h2><p class="sub">Записывайте дневной калораж, белки, углеводы и жиры. Данные сохраняются в этом браузере.</p></div><span class="badge" id="nutritionSummary">Записей пока нет</span></div>
+        <div class="select-row" style="margin-bottom:16px"><div class="field"><label for="nutritionWeek">Неделя</label><select id="nutritionWeek"></select></div></div>
+        <div class="table-wrap"><table class="weight-table" style="min-width:940px"><thead><tr><th>День</th><th>Дата</th><th>Калории, ккал</th><th>Белки, г</th><th>Углеводы, г</th><th>Жиры, г</th><th>Ккал по БЖУ</th><th>Заметки</th></tr></thead><tbody id="nutritionRows"></tbody></table></div>
+        <div class="note">Ккал по БЖУ рассчитываются автоматически: белок × 4 + углеводы × 4 + жиры × 9. Поле «Калории» — фактическое значение из вашего дневника питания или приложения; сравнивайте его с расчётом.</div>
+      </div>
+    </section>
+    <p class="foot">Данные сохраняются локально в браузере на этом устройстве. Используйте резервную копию JSON для переноса или восстановления.</p>
+  </main>
+  <script>
+  (()=>{
+    const KEY="strength-diary-v1";
+    const uid=()=>"e"+Math.random().toString(36).slice(2,10);
+    const defaultWorkouts=[
+      {id:"chest-triceps",name:"1 день · Грудь — трицепс",exercises:[
+        ["Жим штанги лёжа","4","6–8","2–3 мин"],["Жим гантелей на наклонной скамье","3","8–10","2–3 мин"],["Жим в тренажёре на грудь","3","8–12","90–120 сек"],["Сведение рук в кроссовере","3","12–15","60–90 сек"],["Разгибание рук на блоке с канатом","3","10–12","60–90 сек"],["Разгибание рук над головой на блоке","3","10–12","60–90 сек"]
+      ].map(([name,sets,reps,rest])=>({id:uid(),name,sets,reps,rest,effort:"RIR 1–3"}))},
+      {id:"back-biceps",name:"2 день · Спина — бицепс",exercises:[
+        ["Тяга штанги в наклоне","4","6–10","2–3 мин"],["Тяга верхнего блока / подтягивания","4","8–12","2 мин"],["Горизонтальная тяга блока","3","8–12","90–120 сек"],["Тяга гантели одной рукой","3","8–12 на сторону","90–120 сек"],["Обратные разведения / тяга каната к лицу","3","12–15","60–90 сек"],["Сгибание рук с EZ-грифом","3","8–12","60–90 сек"],["Сгибание рук на наклонной скамье","3","10–12","60–90 сек"]
+      ].map(([name,sets,reps,rest])=>({id:uid(),name,sets,reps,rest,effort:"RIR 1–3"}))},
+      {id:"legs-shoulders",name:"3 день · Ноги — плечи",exercises:[
+        ["Присед со штангой","4","6–8","2–3 мин"],["Румынская тяга","3","8–10","2–3 мин"],["Жим ногами","3","10–12","2 мин"],["Сгибание ног в тренажёре","3","10–12","90–120 сек"],["Подъём на носки стоя / сидя","3","10–15","60–90 сек"],["Жим гантелей сидя","3","8–10","2 мин"],["Подъём гантелей в стороны","3","12–15","60–90 сек"],["Обратные разведения на заднюю дельту","3","12–15","60–90 сек"]
+      ].map(([name,sets,reps,rest])=>({id:uid(),name,sets,reps,rest,effort:"RIR 1–3"}))}
+    ];
+    const defaults={profile:{startWeight:"",targetWeight:"",height:"",age:"",duration:26,goalNote:""},workouts:defaultWorkouts,sessions:{},entries:{},weights:{},nutrition:{}};
+    let state;
+    try{const saved=JSON.parse(localStorage.getItem(KEY));state=saved&&saved.profile&&saved.workouts?{...defaults,...saved}:structuredClone(defaults)}catch{state=structuredClone(defaults)}
+    const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const num=v=>Number.parseFloat(v)||0;
+    const goalAt=w=>{const start=num(state.profile.startWeight),target=num(state.profile.targetWeight);return start>0&&target>0?start+(target-start)*w/Math.max(1,num(state.profile.duration)):null};
+    const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));$("#saveStatus").textContent="Сохранено в этом браузере";setTimeout(()=>{if($("#saveStatus"))$("#saveStatus").textContent=""},1800)}catch{$("#saveStatus").textContent="Не удалось сохранить автоматически. Скачайте резервную копию JSON."}updateMetrics()};
+    const sessionKey=(w,d)=>`${w}|${d}`;const entryKey=(w,d,e)=>`${w}|${d}|${e}`;
+    function setTab(name){$$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));$$(".panel").forEach(p=>p.classList.toggle("active",p.id===`panel-${name}`));if(name==="weight")renderWeights();if(name==="nutrition")renderNutrition()}
+    $$(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+
+    function updateMetrics(){const p=state.profile,hasGoal=num(p.startWeight)>0&&num(p.targetWeight)>0;$("#startMetric").textContent=hasGoal?`${num(p.startWeight).toFixed(1).replace(/\.0$/,"")} кг`:"Укажите вес";$("#targetMetric").textContent=hasGoal?`${num(p.targetWeight).toFixed(1).replace(/\.0$/,"")} кг`:"Укажите цель";$("#weeksMetric").textContent=`${num(p.duration)} недель`;const vals=Object.keys(state.weights).map(Number).filter(w=>w>0&&state.weights[w]?.avg).sort((a,b)=>b-a);const latest=vals.length?num(state.weights[vals[0]].avg):0;const pct=hasGoal&&latest?Math.max(0,Math.min(100,(latest-num(p.startWeight))/(num(p.targetWeight)-num(p.startWeight)||1)*100)):0;$("#progressText").textContent=!hasGoal?"Заполните старт и цель":latest?`${latest.toFixed(1)} кг · ${pct.toFixed(0)}%`:"Добавьте средний вес";$("#progressBar").style.width=`${pct}%`;$("#progressLabel").textContent=latest?`Последняя запись · неделя ${vals[0]}`:"Прогресс к цели";$("#rate").value=hasGoal?`${((num(p.targetWeight)-num(p.startWeight))/Math.max(1,num(p.duration))).toFixed(2)} кг/нед.`:"Сначала задайте старт и цель";$("#weightRate").textContent=hasGoal?`План: ${((num(p.targetWeight)-num(p.startWeight))/Math.max(1,num(p.duration))).toFixed(2)} кг/нед.`:"Укажите стартовый и целевой вес"}
+    function fillWeekSelect(){const el=$("#weekSelect"),old=Number(el.value)||1,n=Math.max(1,Math.min(104,Math.floor(num(state.profile.duration)||26)));el.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Неделя ${i+1}</option>`).join("");el.value=String(Math.min(old,n))}
+    function fillNutritionWeekSelect(){const el=$("#nutritionWeek"),old=Number(el.value)||1,n=Math.max(1,Math.min(104,Math.floor(num(state.profile.duration)||26)));el.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Неделя ${i+1}</option>`).join("");el.value=String(Math.min(old,n))}
+    function initProfile(){for(const k of ["startWeight","targetWeight","height","age","duration","goalNote"]){const el=$("#"+k);el.value=state.profile[k]??"";el.addEventListener("input",()=>{state.profile[k]=k==="goalNote"?el.value:num(el.value);save();if(k==="startWeight"||k==="targetWeight"||k==="duration")renderWeights();if(k==="duration"){fillWeekSelect();fillNutritionWeekSelect();renderNutrition()}})}updateMetrics()}
+
+    function renderPlan(){const host=$("#planContent");host.innerHTML=state.workouts.map(w=>`<div class="card" style="box-shadow:none;margin:0 0 13px;padding:14px"><div class="field" style="max-width:440px;margin-bottom:12px"><label>Название тренировки</label><input data-workout-name="${w.id}" value="${esc(w.name)}"></div><div class="table-wrap"><table class="plan-table"><thead><tr><th>Упражнение</th><th>Подходы</th><th>Повторы</th><th>Отдых</th><th>Усилие</th><th></th></tr></thead><tbody>${w.exercises.map(e=>`<tr><td><input class="exercise" data-plan="name" data-w="${w.id}" data-e="${e.id}" value="${esc(e.name)}" aria-label="Упражнение"></td><td><input class="short" type="number" min="1" max="10" data-plan="sets" data-w="${w.id}" data-e="${e.id}" value="${esc(e.sets)}" aria-label="Подходы"></td><td><input class="mid" data-plan="reps" data-w="${w.id}" data-e="${e.id}" value="${esc(e.reps)}" aria-label="Повторы"></td><td><input class="mid" data-plan="rest" data-w="${w.id}" data-e="${e.id}" value="${esc(e.rest)}" aria-label="Отдых"></td><td><input class="mid" data-plan="effort" data-w="${w.id}" data-e="${e.id}" value="${esc(e.effort)}" aria-label="Усилие"></td><td><button class="icon-button" data-remove="${w.id}|${e.id}" title="Удалить упражнение" aria-label="Удалить">×</button></td></tr>`).join("")}</tbody></table></div></div>`).join("");
+      host.querySelectorAll("[data-plan]").forEach(el=>el.addEventListener("input",()=>{const w=state.workouts.find(x=>x.id===el.dataset.w),e=w?.exercises.find(x=>x.id===el.dataset.e);if(e){e[el.dataset.plan]=el.type==="number"?num(el.value):el.value;save()}}));
+      host.querySelectorAll("[data-workout-name]").forEach(el=>el.addEventListener("input",()=>{const w=state.workouts.find(x=>x.id===el.dataset.workoutName);if(w){w.name=el.value;fillWorkoutSelect();save()}}));
+      host.querySelectorAll("[data-remove]").forEach(el=>el.addEventListener("click",()=>{const [wid,eid]=el.dataset.remove.split("|");const w=state.workouts.find(x=>x.id===wid);w.exercises=w.exercises.filter(e=>e.id!==eid);renderPlan();renderLog();save()}));
+    }
+    $("#addExercise").addEventListener("click",()=>{const w=state.workouts.find(x=>x.id===$("#workoutSelect").value)||state.workouts[0];if(!w)return;w.exercises.push({id:uid(),name:"Новое упражнение",sets:3,reps:"8–12",rest:"90 сек",effort:"RIR 1–3"});renderPlan();renderLog();save()});
+
+    function fillWorkoutSelect(){const el=$("#workoutSelect"),v=el.value;el.innerHTML=state.workouts.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join("");if(state.workouts.some(w=>w.id===v))el.value=v}
+    const weekSel=$("#weekSelect");for(let i=1;i<=26;i++)weekSel.insertAdjacentHTML("beforeend",`<option value="${i}">Неделя ${i}</option>`);weekSel.addEventListener("change",renderLog);$("#workoutSelect").addEventListener("change",renderLog);
+    $("#sessionDate").addEventListener("change",()=>{const k=sessionKey(weekSel.value,$("#workoutSelect").value);state.sessions[k]={...(state.sessions[k]||{}),date:$("#sessionDate").value};save()});
+    function rowVolume(entry){return (entry?.sets||[]).reduce((s,x)=>s+num(x.weight)*num(x.reps),0)}
+    function renderLog(){fillWorkoutSelect();if(!$("#workoutSelect").value&&state.workouts[0])$("#workoutSelect").value=state.workouts[0].id;const week=weekSel.value||1,day=$("#workoutSelect").value,w=state.workouts.find(x=>x.id===day);if(!w){$("#logContent").innerHTML='<div class="empty">Добавьте тренировку или упражнение на вкладке «План тренировок».</div>';return}const sKey=sessionKey(week,day),ses=state.sessions[sKey]||{};$("#sessionDate").value=ses.date||"";let filled=0,total=0;const rows=w.exercises.map(e=>{const key=entryKey(week,day,e.id);const value=state.entries[key]||{sets:[],rpe:"",notes:""};const sets=Array.from({length:4},(_,i)=>value.sets?.[i]||{});const vol=rowVolume(value);if(vol>0)filled++;total+=vol;return `<tr><td><b>${esc(e.name)}</b><div class="small">${esc(e.sets)} × ${esc(e.reps)} · отдых ${esc(e.rest)}</div></td>${sets.map((x,i)=>`<td><div class="set-input"><input type="number" min="0" step="0.5" placeholder="кг" data-entry="weight" data-i="${i}" data-key="${key}" value="${esc(x.weight??"")}" aria-label="Вес подхода ${i+1}"><input type="number" min="0" step="1" placeholder="повт." data-entry="reps" data-i="${i}" data-key="${key}" value="${esc(x.reps??"")}" aria-label="Повторения подхода ${i+1}"></div></td>`).join("")}<td><input type="number" min="1" max="10" step="0.5" placeholder="—" style="width:72px" data-entry="rpe" data-key="${key}" value="${esc(value.rpe??"")}" aria-label="RPE"></td><td class="sum" data-volume="${key}">${vol?vol.toFixed(1):"—"}</td><td><input type="text" placeholder="заметка" style="min-width:140px" data-entry="notes" data-key="${key}" value="${esc(value.notes??"")}" aria-label="Заметки"></td></tr>`}).join("");
+      $("#logContent").innerHTML=rows?`<div class="table-wrap"><table class="log-table"><thead><tr><th>Упражнение</th><th>Подход 1 · кг / повт.</th><th>Подход 2 · кг / повт.</th><th>Подход 3 · кг / повт.</th><th>Подход 4 · кг / повт.</th><th>RPE</th><th>Объём, кг</th><th>Заметки</th></tr></thead><tbody>${rows}</tbody></table></div><div class="note">Объём тренировки: <b>${total.toFixed(1)} кг</b> · заполнено упражнений: <b>${filled} из ${w.exercises.length}</b>. Введите число подходов согласно плану; лишние поля оставьте пустыми.</div>`:'<div class="empty">В этом дне пока нет упражнений. Добавьте их в плане.</div>';
+      $("#logContent").querySelectorAll("[data-entry]").forEach(el=>el.addEventListener("input",()=>{const key=el.dataset.key,e=state.entries[key]||(state.entries[key]={sets:[]});if(el.dataset.entry==="weight"||el.dataset.entry==="reps"){const i=Number(el.dataset.i),pair=e.sets[i]||(e.sets[i]={});pair[el.dataset.entry]=el.value===""?"":num(el.value)}else e[el.dataset.entry]=el.type==="number"?(el.value===""?"":num(el.value)):el.value;const vol=rowVolume(e),cell=$(`[data-volume="${key}"]`);if(cell)cell.textContent=vol?vol.toFixed(1):"—";save();const note=$("#logSummary");note.textContent=`Объём дня: ${totalVolume(week,day).toFixed(1)} кг`}));
+      $("#logSummary").textContent=`Заполнено: ${filled}/${w.exercises.length} · объём: ${total.toFixed(1)} кг`;
+    }
+    function totalVolume(week,day){const w=state.workouts.find(x=>x.id===day);return w?w.exercises.reduce((sum,e)=>sum+rowVolume(state.entries[entryKey(week,day,e.id)]),0):0}
+
+    function renderWeights(){const n=Math.max(1,Math.min(104,Math.floor(num(state.profile.duration)||26)));const weeks=Array.from({length:n+1},(_,i)=>i);$("#weightRows").innerHTML=weeks.map(w=>{const x=state.weights[w]||{},goal=goalAt(w),diff=x.avg==null||x.avg===""||goal===null?"":(num(x.avg)-goal).toFixed(2);return `<tr><td>${w}</td><td><input type="date" data-weight="date" data-week="${w}" value="${esc(x.date||"")}" aria-label="Дата недели ${w}"></td><td><input type="number" min="1" step="0.1" placeholder="кг" data-weight="avg" data-week="${w}" value="${esc(x.avg??"")}" aria-label="Средний вес недели ${w}"></td><td>${goal===null?"—":goal.toFixed(2)}</td><td>${diff?`${diff>0?"+":""}${diff}`:"—"}</td></tr>`}).join("");
+      $("#weightRows").querySelectorAll("[data-weight]").forEach(el=>el.addEventListener("input",()=>{const w=el.dataset.week;state.weights[w]=state.weights[w]||{};state.weights[w][el.dataset.weight]=el.type==="number"?(el.value===""?"":num(el.value)):el.value;save();const tr=el.closest("tr"),avg=state.weights[w].avg,goal=goalAt(Number(w));tr.cells[4].textContent=avg===""||avg==null||goal===null?"—":`${num(avg)-goal>0?"+":""}${(num(avg)-goal).toFixed(2)}`;renderChart()}));renderChart();updateMetrics()}
+    function renderChart(){const n=Math.max(1,Math.min(104,Math.floor(num(state.profile.duration)||26))),start=num(state.profile.startWeight),targetWeight=num(state.profile.targetWeight);if(start<=0||targetWeight<=0){$("#weightChart").innerHTML='<div class="empty">Введите стартовый и целевой вес во вкладке «Профиль и цель», чтобы увидеть целевой график.</div>';return}const W=760,H=200,L=42,R=12,T=12,B=24,min=Math.min(start,targetWeight)-1,max=Math.max(start,targetWeight)+1;const x=w=>L+(W-L-R)*w/n,y=v=>T+(H-T-B)*(max-v)/(max-min);const target=`M ${x(0)} ${y(goalAt(0))} L ${x(n)} ${y(goalAt(n))}`;const actual=Object.keys(state.weights).map(Number).filter(w=>w<=n&&state.weights[w]?.avg!==undefined&&state.weights[w]?.avg!=="").sort((a,b)=>a-b);const pts=actual.map(w=>`${x(w)},${y(num(state.weights[w].avg))}`).join(" ");const ticks=[min,(min+max)/2,max];$("#weightChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="График планового и фактического веса"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#d9e2ec"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#d9e2ec"/>${ticks.map(v=>`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e9eef2"/><text x="4" y="${y(v)+4}" font-size="11" fill="#647b8e">${v.toFixed(0)} кг</text>`).join("")}<path d="${target}" fill="none" stroke="#256d85" stroke-width="3"/><polyline points="${pts}" fill="none" stroke="#e08b40" stroke-width="3"/>${actual.map(w=>`<circle cx="${x(w)}" cy="${y(num(state.weights[w].avg))}" r="4" fill="#e08b40"/>`).join("")}<text x="${L}" y="${H-4}" font-size="11" fill="#647b8e">Неделя 0</text><text x="${W-R-46}" y="${H-4}" font-size="11" fill="#647b8e">${n} нед.</text></svg>`}
+
+    const weekdays=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
+    function nutritionKey(week,day){return `${week}|${day}`}
+    function updateNutritionSummary(){const week=Number($("#nutritionWeek").value)||1,items=weekdays.map((_,day)=>state.nutrition[nutritionKey(week,day)]||{}).filter(v=>[v.kcal,v.protein,v.carbs,v.fat].some(x=>x!==undefined&&x!==""));if(!items.length){$("#nutritionSummary").textContent="Записей пока нет";return}const avg=k=>{const present=items.filter(v=>v[k]!==undefined&&v[k]!=="");return present.length?present.reduce((a,v)=>a+num(v[k]),0)/present.length:null};const fmt=(k,suffix)=>avg(k)===null?"—":`${avg(k).toFixed(0)} ${suffix}`;$("#nutritionSummary").textContent=`Среднее за ${items.length} дн.: ${fmt("kcal","ккал")} · Б ${fmt("protein","г")} · У ${fmt("carbs","г")} · Ж ${fmt("fat","г")}`}
+    function renderNutrition(){const week=Number($("#nutritionWeek").value)||1;$("#nutritionRows").innerHTML=weekdays.map((day,i)=>{const x=state.nutrition[nutritionKey(week,i)]||{},macro=4*num(x.protein)+4*num(x.carbs)+9*num(x.fat),has=[x.protein,x.carbs,x.fat].some(v=>v!==undefined&&v!=="");return `<tr><td>${day}</td><td><input type="date" data-nutrition="date" data-day="${i}" value="${esc(x.date||"")}" aria-label="Дата: ${day}"></td><td><input type="number" min="0" step="1" placeholder="ккал" data-nutrition="kcal" data-day="${i}" value="${esc(x.kcal??"")}" aria-label="Калории: ${day}"></td><td><input type="number" min="0" step="1" placeholder="г" data-nutrition="protein" data-day="${i}" value="${esc(x.protein??"")}" aria-label="Белки: ${day}"></td><td><input type="number" min="0" step="1" placeholder="г" data-nutrition="carbs" data-day="${i}" value="${esc(x.carbs??"")}" aria-label="Углеводы: ${day}"></td><td><input type="number" min="0" step="1" placeholder="г" data-nutrition="fat" data-day="${i}" value="${esc(x.fat??"")}" aria-label="Жиры: ${day}"></td><td class="sum" data-macro="${i}">${has?macro.toFixed(0):"—"}</td><td><input type="text" placeholder="заметка" data-nutrition="notes" data-day="${i}" value="${esc(x.notes??"")}" aria-label="Заметки: ${day}"></td></tr>`}).join("");$("#nutritionRows").querySelectorAll("[data-nutrition]").forEach(el=>el.addEventListener("input",()=>{const i=Number(el.dataset.day),key=nutritionKey(week,i),x=state.nutrition[key]||(state.nutrition[key]={});x[el.dataset.nutrition]=el.type==="number"?(el.value===""?"":num(el.value)):el.value;const grams=[x.protein,x.carbs,x.fat].some(v=>v!==undefined&&v!=="");$(`[data-macro="${i}"]`).textContent=grams?(4*num(x.protein)+4*num(x.carbs)+9*num(x.fat)).toFixed(0):"—";save();updateNutritionSummary()}));updateNutritionSummary()}
+    $("#nutritionWeek").addEventListener("change",renderNutrition);
+
+    $("#exportJson").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});download(blob,"дневник-тренировок-backup.json")});
+    $("#importJson").addEventListener("click",()=>$("#importFile").click());
+    $("#importFile").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const incoming=JSON.parse(await file.text());if(!incoming.profile||!Array.isArray(incoming.workouts))throw new Error("Некорректный файл");state={...defaults,...incoming};for(const k of ["startWeight","targetWeight","height","age","duration","goalNote"])$("#"+k).value=state.profile[k]??"";save();fillWeekSelect();fillNutritionWeekSelect();renderPlan();renderLog();renderWeights();renderNutrition();alert("Данные загружены.")}catch{alert("Не удалось загрузить файл. Выберите резервную копию JSON из дневника.")}e.target.value=""});
+    function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+    const csvBtn=document.createElement("button");csvBtn.className="button";csvBtn.textContent="Экспорт журнала CSV";csvBtn.addEventListener("click",()=>{const rows=[["Неделя","День","Дата","Упражнение","Подход 1 кг","Повторы","Подход 2 кг","Повторы","Подход 3 кг","Повторы","Подход 4 кг","Повторы","RPE","Объём кг","Заметки"]];for(let week=1;week<=Math.max(26,num(state.profile.duration));week++)for(const w of state.workouts)for(const ex of w.exercises){const key=entryKey(week,w.id,ex.id),v=state.entries[key]||{sets:[]},s=Array.from({length:4},(_,i)=>v.sets?.[i]||{}),date=state.sessions[sessionKey(week,w.id)]?.date||"";rows.push([week,w.name,date,ex.name,...s.flatMap(x=>[x.weight||"",x.reps||""]),v.rpe||"",rowVolume(v)||"",v.notes||""])}const csv="\ufeff"+rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(";")).join("\r\n");download(new Blob([csv],{type:"text/csv;charset=utf-8"}),"журнал-тренировок.csv")});$(".toolbar").append(csvBtn);
+    initProfile();fillWeekSelect();fillNutritionWeekSelect();fillWorkoutSelect();renderPlan();renderLog();renderNutrition();updateMetrics();
+  })();
+  </script>
+</body>
+</html>
